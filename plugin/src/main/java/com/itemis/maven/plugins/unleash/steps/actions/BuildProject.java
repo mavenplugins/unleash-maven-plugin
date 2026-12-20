@@ -18,6 +18,7 @@ import org.apache.maven.shared.invoker.InvocationResult;
 import org.apache.maven.shared.invoker.Invoker;
 import org.apache.maven.shared.invoker.MavenInvocationException;
 import org.apache.maven.shared.utils.cli.CommandLineException;
+import org.eclipse.aether.transfer.TransferListener;
 
 import com.google.common.base.Optional;
 import com.itemis.maven.plugins.cdi.CDIMojoProcessingStep;
@@ -38,6 +39,10 @@ import jakarta.inject.Named;
  */
 @ProcessingStep(id = "buildReleaseArtifacts", description = "Triggers the atual release build which produces the release artifacts but does not install or deploy them.")
 public class BuildProject implements CDIMojoProcessingStep {
+  // See
+  // https://github.com/apache/maven/blob/master/compat/maven-embedder/src/main/java/org/apache/maven/cli/transfer/QuietMavenTransferListener.java
+  private static final String QUIET_TRANSFER_LISTENER_CLASS_NAME = "org.apache.maven.cli.transfer.QuietMavenTransferListener";
+
   @Inject
   private Logger log;
   @Inject
@@ -98,6 +103,16 @@ public class BuildProject implements CDIMojoProcessingStep {
     return invoker;
   }
 
+  /**
+   * Determines whether the current Maven build has been started with -ntp (--no-transfer-progress) or -q. Maven then
+   * uses a QuietMavenTransferListener. Since this class is not accessible from the plugin class path, we compare the
+   * class name.
+   */
+  private boolean isNoTransferProgressActive() {
+    TransferListener listener = this.session.getRequest().getTransferListener();
+    return listener != null && QUIET_TRANSFER_LISTENER_CLASS_NAME.equals(listener.getClass().getName());
+  }
+
   private InvocationRequest setupInvocationRequest() {
     InvocationRequest request = new DefaultInvocationRequest();
     request.setPomFile(this.project.getFile());
@@ -115,6 +130,21 @@ public class BuildProject implements CDIMojoProcessingStep {
       this.releaseArgs.remove("-e");
       this.releaseArgs.remove("--errors");
       request.setShowErrors(true);
+    }
+
+    // The release build runs in a separate Maven process which does not inherit the -ntp commandline option of this
+    // build. Hence we either honor an explicit release arg or propagate the setting of the current build.
+    boolean noTransferProgress = this.releaseArgs.containsKey("-ntp")
+        || this.releaseArgs.containsKey("--no-transfer-progress");
+    this.releaseArgs.remove("-ntp");
+    this.releaseArgs.remove("--no-transfer-progress");
+    if (noTransferProgress || isNoTransferProgressActive()) {
+      try {
+        request.setNoTransferProgress(true);
+        this.log.info("No transfer progress logging.");
+      } catch (NoSuchMethodError e) {
+        this.log.warn("This Maven invoker API does not support to configure transfer progress logging.");
+      }
     }
 
     request.setProperties(this.releaseArgs);
