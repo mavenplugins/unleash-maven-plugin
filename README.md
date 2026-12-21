@@ -1,10 +1,14 @@
 Unleash Maven Plugin - More Efficient And Reliable Maven Releases
 =================================================================
-[![Eclipse Public License](https://img.shields.io/github/license/mavenplugins/unleash-maven-plugin?label=License)](./LICENSE)
-[![CI](https://github.com/mavenplugins/unleash-maven-plugin/actions/workflows/build_and_deploy.yml/badge.svg)](https://github.com/mavenplugins/unleash-maven-plugin/actions/workflows/build_and_deploy.yml)
-[![E2E](https://github.com/mavenplugins/unleash-test-sandbox/actions/workflows/test_unleash_e2e.yml/badge.svg)](https://github.com/mavenplugins/unleash-test-sandbox/actions/workflows/test_unleash_e2e.yml)
-[![Maven Central Snapshot](https://img.shields.io/maven-metadata/v?label=Maven%20Central%20Snapshot&metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fio%2Fgithub%2Fmavenplugins%2Funleash-maven-plugin%2Fmaven-metadata.xml)](https://central.sonatype.com/repository/maven-snapshots/io/github/mavenplugins/unleash-maven-plugin/maven-metadata.xml)
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.mavenplugins/unleash-maven-plugin.svg?label=Maven%20Central&color=blue)](https://search.maven.org/artifact/io.github.mavenplugins/unleash-maven-plugin)
+
+<!-- Badges Section -->
+[![shield_license]][license_file] <!-- ![Maven Versions](https://img.shields.io/badge/Maven_Versions-3.3.9_--_3.9.16-blue?logo=apachemaven) -->
+[![build_and_deploy_state]][build_and_deploy_action]
+[![e2e_test_state]][e2e_test_action]
+[![release_version]][release_search]
+[![snapshot_version]][snapshot_metadata_file]
+
+---
 
 The Unleash Maven Plugin provides functionality to release Maven projects as it is possible with the Maven Release Plugin. While the idea and the core feature (building release artifacts) is the similar, there are many serious differences that make the unleash plugin much more reliable and efficient than the official release plugin. It is furthermore highly extensible and adaptable to your specific requirements when building releases.
 
@@ -89,3 +93,21 @@ Simply install it using the Jenkins Plugin manager and you are all set ;)
 Contributors
 ------------
 [![Code Contributors](https://contrib.rocks/image?repo=mavenplugins/unleash-maven-plugin)](https://github.com/mavenplugins/unleash-maven-plugin/graphs/contributors)
+
+
+<!-- Links Section -->
+
+[shield_license]: https://img.shields.io/github/license/mavenplugins/unleash-maven-plugin?logo=open%20source%20initiative&logoColor=white&label=License
+[license_file]: ./LICENSE
+
+[build_and_deploy_state]: https://github.com/mavenplugins/unleash-maven-plugin/actions/workflows/build_and_deploy.yml/badge.svg
+[build_and_deploy_action]: https://github.com/mavenplugins/unleash-maven-plugin/actions/workflows/build_and_deploy.yml
+
+[e2e_test_state]: https://github.com/mavenplugins/unleash-test-sandbox/actions/workflows/test_unleash_e2e.yml/badge.svg
+[e2e_test_action]: https://github.com/mavenplugins/unleash-test-sandbox/actions/workflows/test_unleash_e2e.yml
+
+[release_version]: https://img.shields.io/maven-central/v/io.github.mavenplugins/unleash-maven-plugin?label=Maven%20Central%20Release&color=blue
+[release_search]: https://search.maven.org/artifact/io.github.mavenplugins/unleash-maven-plugin
+
+[snapshot_version]: https://img.shields.io/badge/dynamic/xml?label=Maven%20Central%20Snapshot&color=orange&url=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fio%2Fgithub%2Fmavenplugins%2Funleash-maven-plugin%2Fmaven-metadata.xml&query=concat(%27v%27%2C%20string((%2Fmetadata%2Fversioning%2Fversions%2Fversion%5B%20%20%20substring(.%2C%20string-length(.)%20-%208)%20%3D%20%27-SNAPSHOT%27%20%20%20and%20contains(substring-before(.%2C%20%27-SNAPSHOT%27)%2C%20%27.%27)%20%20%20and%20string-length(translate(substring-before(.%2C%20%27-SNAPSHOT%27)%2C%20%270123456789.%27%2C%20%27%27))%20%3D%200%20%5D)%5Blast()%5D))
+[snapshot_metadata_file]: https://central.sonatype.com/repository/maven-snapshots/io/github/mavenplugins/unleash-maven-plugin/maven-metadata.xml
